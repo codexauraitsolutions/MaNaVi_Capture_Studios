@@ -1,0 +1,9 @@
+{
+  "redirects": [
+    {
+      "source": "/icon.svg",
+      "destination": "/icon-v2.svg",
+      "permanent": true
+    }
+  ]
+}

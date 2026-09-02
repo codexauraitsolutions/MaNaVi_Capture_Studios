@@ -1,0 +1,36 @@
+// next.config.js
+// ✅ Added security headers — protects against clickjacking, XSS, sniffing attacks
+/** @type {import('next').NextConfig} */
+const nextConfig = {
+  images: {
+        unoptimized: true, // only if you have image issues
+
+    remotePatterns: [
+      { protocol: 'https', hostname: 'res.cloudinary.com' },
+      { protocol: 'https', hostname: 'images.unsplash.com' },
+    ],
+  },
+
+  // ✅ Security headers — added to every page
+  async headers() {
+    return [
+      {
+        source: '/(.*)',
+        headers: [
+          // Prevents your site from being loaded in an iframe (stops clickjacking)
+          { key: 'X-Frame-Options', value: 'DENY' },
+          // Stops browsers from guessing file types (prevents MIME attacks)
+          { key: 'X-Content-Type-Options', value: 'nosniff' },
+          // Controls how much info is sent in the Referrer header
+          { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
+          // Disables features you don't use (camera, mic, location)
+          { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=()' },
+          { key: 'Cache-Control',
+            value: 'no-cache, no-store, must-revalidate'},
+        ],
+      },
+    ]
+  },
+}
+
+module.exports = nextConfig
