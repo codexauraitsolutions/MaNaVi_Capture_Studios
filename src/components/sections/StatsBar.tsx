@@ -7,18 +7,15 @@ export default function StatsBar({ settings }: { settings: Record<string,string>
     { num: settings.stat_awards   || '25+',  label: 'National Awards'     },
   ]
 
+  // 4-up on desktop, 2x2 on phones. Dividers are drawn by the stylesheet
+  // (::before on each item) so they disappear at the row breaks instead of
+  // forcing a fixed-width flex row that overflows a narrow screen.
   return (
-    <div style={{ background:'#1A5FA8', display:'flex', flexWrap:'wrap', justifyContent:'space-around', alignItems:'center', padding:'28px 80px' }}>
-      {/* ✅ Fixed: no Fragment wrapper, key on the div directly */}
-      {stats.map((s, i) => (
-        <div key={s.label} style={{ display:'flex', alignItems:'center', gap:i < stats.length-1 ? 0 : 0 }}>
-          <div style={{ textAlign:'center', padding:'8px 32px' }}>
-            <div className="font-bebas" style={{ fontSize:52, color:'#F5A623', letterSpacing:4, lineHeight:1 }}>{s.num}</div>
-            <div style={{ fontSize:10, letterSpacing:4, textTransform:'uppercase', color:'rgba(255,255,255,0.55)', marginTop:6 }}>{s.label}</div>
-          </div>
-          {i < stats.length - 1 && (
-            <div style={{ width:1, height:56, background:'rgba(255,255,255,0.18)' }}/>
-          )}
+    <div className="stats-bar">
+      {stats.map(s => (
+        <div key={s.label} className="stat-item">
+          <div className="font-bebas stat-num">{s.num}</div>
+          <div className="stat-label">{s.label}</div>
         </div>
       ))}
     </div>

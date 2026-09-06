@@ -126,7 +126,7 @@ export default function ImagesPage() {
   const guide = SECTION_GUIDE[uploadSection]
 
   return (
-    <div style={{ padding: 32, cursor: 'default' }}>
+    <div style={{ padding: 'clamp(16px, 4vw, 32px)', cursor: 'default' }}>
 
       {/* Header */}
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: 28 }}>
@@ -149,7 +149,7 @@ export default function ImagesPage() {
           <div style={{ fontSize: 11, letterSpacing: 3, textTransform: 'uppercase', color: '#F5A623', marginBottom: 16 }}>
             📐 Recommended Image Sizes Per Section
           </div>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: 12 }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(200px, 100%), 1fr))', gap: 12 }}>
             {Object.entries(SECTION_GUIDE).map(([key, g]) => (
               <div
                 key={key}
@@ -216,7 +216,7 @@ export default function ImagesPage() {
         <p style={{ fontSize: 12, color: 'rgba(255,255,255,0.22)', marginBottom: 20 }}>JPEG, PNG, WebP · Max 15MB each</p>
 
         {/* Upload options */}
-        <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: 10, marginBottom: 20 }}>
+        <div className="admin-toolbar" style={{ justifyContent: 'center', marginBottom: 20 }}>
           <div style={{ position: 'relative' }}>
             <select
               value={uploadSection}
@@ -234,12 +234,12 @@ export default function ImagesPage() {
           <input
             value={coupleName} onChange={e => setCoupleName(e.target.value)}
             placeholder="Couple name (optional)"
-            style={{ background: '#1C1C1C', border: '1px solid rgba(255,255,255,0.1)', borderRadius: 6, padding: '9px 12px', fontSize: 13, color: 'rgba(255,255,255,0.7)', outline: 'none', width: 180 }}
+            style={{ background: '#1C1C1C', border: '1px solid rgba(255,255,255,0.1)', borderRadius: 6, padding: '9px 12px', fontSize: 13, color: 'rgba(255,255,255,0.7)', outline: 'none', width: 180, maxWidth: '100%' }}
           />
           <input
             value={location} onChange={e => setLocation(e.target.value)}
             placeholder="Location (optional)"
-            style={{ background: '#1C1C1C', border: '1px solid rgba(255,255,255,0.1)', borderRadius: 6, padding: '9px 12px', fontSize: 13, color: 'rgba(255,255,255,0.7)', outline: 'none', width: 150 }}
+            style={{ background: '#1C1C1C', border: '1px solid rgba(255,255,255,0.1)', borderRadius: 6, padding: '9px 12px', fontSize: 13, color: 'rgba(255,255,255,0.7)', outline: 'none', width: 150, maxWidth: '100%' }}
           />
         </div>
 
@@ -290,7 +290,7 @@ export default function ImagesPage() {
           No images yet. Upload some above.
         </div>
       ) : (
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(160px, 1fr))', gap: 10 }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(140px, 45%), 1fr))', gap: 10 }}>
           {images.map(img => (
             <div key={img.id} style={{ position: 'relative', aspectRatio: '3/4', borderRadius: 8, overflow: 'hidden', background: '#1C1C1C' }}
               onMouseEnter={e => { const ov = e.currentTarget.querySelector('.img-overlay') as HTMLElement; if (ov) ov.style.opacity = '1' }}

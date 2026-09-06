@@ -1,5 +1,5 @@
 // src/app/layout.tsx
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import Script from "next/script";
 import "./globals.css";
 
@@ -51,6 +51,19 @@ export const metadata: Metadata = {
       follow: true,
     },
   },
+};
+
+// Explicit viewport — makes the page lay out at the device width instead of
+// being rendered wide and then panned sideways. `viewportFit: "cover"` lets the
+// dark background run under the notch/home indicator on modern phones.
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  minimumScale: 1,
+  maximumScale: 5,
+  userScalable: true,
+  viewportFit: "cover",
+  themeColor: "#0A0A0A",
 };
 
 const schemaData = {

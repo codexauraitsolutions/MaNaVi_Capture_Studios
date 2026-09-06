@@ -49,11 +49,11 @@ export default function LoginPage() {
   }
 
   return (
-    <div style={{ minHeight:'100vh', background:'#0A0A0A', display:'flex', alignItems:'center', justifyContent:'center', fontFamily:'system-ui,sans-serif', cursor:'default', position:'relative', overflow:'hidden' }}>
-      <div style={{ position:'absolute', top:-200, left:-200, width:600, height:600, background:'radial-gradient(circle, rgba(26,95,168,0.15) 0%, transparent 70%)', pointerEvents:'none' }}/>
-      <div style={{ position:'absolute', bottom:-200, right:-200, width:600, height:600, background:'radial-gradient(circle, rgba(245,166,35,0.08) 0%, transparent 70%)', pointerEvents:'none' }}/>
+    <div style={{ minHeight:'100svh', background:'#0A0A0A', display:'flex', alignItems:'center', justifyContent:'center', padding:'24px 16px', fontFamily:'system-ui,sans-serif', cursor:'default', position:'relative', overflow:'hidden' }}>
+      <div aria-hidden="true" style={{ position:'absolute', top:-200, left:-200, width:600, height:600, maxWidth:'none', background:'radial-gradient(circle, rgba(26,95,168,0.15) 0%, transparent 70%)', pointerEvents:'none' }}/>
+      <div aria-hidden="true" style={{ position:'absolute', bottom:-200, right:-200, width:600, height:600, maxWidth:'none', background:'radial-gradient(circle, rgba(245,166,35,0.08) 0%, transparent 70%)', pointerEvents:'none' }}/>
 
-      <div style={{ width:'100%', maxWidth:440, background:'#111', border:'1px solid rgba(255,255,255,0.08)', borderRadius:16, padding:'48px 40px', position:'relative', zIndex:1 }}>
+      <div style={{ width:'100%', maxWidth:440, background:'#111', border:'1px solid rgba(255,255,255,0.08)', borderRadius:16, padding:'clamp(28px, 7vw, 48px) clamp(20px, 6vw, 40px)', position:'relative', zIndex:1 }}>
 
         {/* Logo */}
         {/* <div style={{ textAlign:'center', marginBottom:36 }}>
@@ -103,7 +103,7 @@ export default function LoginPage() {
           <div style={{ marginBottom:16 }}>
             <label style={{ display:'block', color:'rgba(255,255,255,0.4)', fontSize:11, letterSpacing:2, textTransform:'uppercase', marginBottom:8 }}>Email</label>
             <input type="email" value={email} onChange={e=>setEmail(e.target.value)} required placeholder="your@email.com"
-              style={{ width:'100%', boxSizing:'border-box', background:'rgba(255,255,255,0.05)', border:'1px solid rgba(255,255,255,0.12)', borderRadius:8, padding:'13px 16px', color:'#FAF8F4', fontSize:14, outline:'none', cursor:'text' }}
+              style={{ width:'100%', boxSizing:'border-box', background:'rgba(255,255,255,0.05)', border:'1px solid rgba(255,255,255,0.12)', borderRadius:8, padding:'13px 16px', color:'#FAF8F4', fontSize:16, outline:'none', cursor:'text' }}
               onFocus={e=>e.target.style.borderColor='#F5A623'} onBlur={e=>e.target.style.borderColor='rgba(255,255,255,0.12)'}/>
           </div>
 
@@ -111,7 +111,7 @@ export default function LoginPage() {
             <label style={{ display:'block', color:'rgba(255,255,255,0.4)', fontSize:11, letterSpacing:2, textTransform:'uppercase', marginBottom:8 }}>Password</label>
             <div style={{ position:'relative' }}>
               <input type={showPass?'text':'password'} value={password} onChange={e=>setPassword(e.target.value)} required placeholder="••••••••"
-                style={{ width:'100%', boxSizing:'border-box', background:'rgba(255,255,255,0.05)', border:'1px solid rgba(255,255,255,0.12)', borderRadius:8, padding:'13px 44px 13px 16px', color:'#FAF8F4', fontSize:14, outline:'none', cursor:'text' }}
+                style={{ width:'100%', boxSizing:'border-box', background:'rgba(255,255,255,0.05)', border:'1px solid rgba(255,255,255,0.12)', borderRadius:8, padding:'13px 44px 13px 16px', color:'#FAF8F4', fontSize:16, outline:'none', cursor:'text' }}
                 onFocus={e=>e.target.style.borderColor='#F5A623'} onBlur={e=>e.target.style.borderColor='rgba(255,255,255,0.12)'}/>
               <button type="button" onClick={()=>setShowPass(s=>!s)}
                 style={{ position:'absolute', right:14, top:'50%', transform:'translateY(-50%)', background:'none', border:'none', cursor:'pointer', color:'rgba(255,255,255,0.4)', fontSize:16, padding:0 }}>

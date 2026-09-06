@@ -68,7 +68,7 @@ export default function SettingsPage() {
   if (loading) return <div className="p-8 text-white/30">Loading settings...</div>
 
   return (
-    <div className="p-8">
+    <div className="p-4 sm:p-6 lg:p-8">
       <div className="flex items-center justify-between mb-8">
         <div>
           <h1 className="text-2xl font-semibold text-white">Settings</h1>

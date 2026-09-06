@@ -9,32 +9,38 @@ const STEPS = [
 
 export default function ProcessSection() {
   return (
-    <section id="process" className="py-28 px-6 md:px-20">
-      <div className="text-center mb-20 reveal">
-        <div className="flex items-center justify-center gap-3 mb-4" style={{ fontSize:10, letterSpacing:6, textTransform:'uppercase', color:'#F5A623' }}>
-          <span style={{ width:28, height:1, background:'#F5A623', display:'block' }}/>How We Work
+    <section
+      id="process"
+      className="px-page"
+      style={{ paddingTop:'clamp(64px,9vw,112px)', paddingBottom:'clamp(64px,9vw,112px)' }}
+    >
+      <div className="text-center mb-14 md:mb-20 reveal">
+        <div className="flex items-center justify-center gap-3 mb-4" style={{ fontSize:'clamp(9px,2.4vw,10px)', letterSpacing:'clamp(3px,1.2vw,6px)', textTransform:'uppercase', color:'#F5A623' }}>
+          <span style={{ width:28, height:1, background:'#F5A623', display:'block', flexShrink:0 }}/>How We Work
         </div>
-      <h2 className="font-cormorant font-light text-cream" style={{ fontSize:'clamp(38px,4vw,64px)' }}>
-  Our <em className="italic text-gold">Process</em><br/>Hyderabad Wedding Photography
-</h2>
+        <h2 className="font-cormorant font-light text-cream" style={{ fontSize:'clamp(32px,8vw,64px)', lineHeight:1.08 }}>
+          Our <em className="italic text-gold">Process</em><br/>Hyderabad Wedding Photography
+        </h2>
       </div>
 
-      <div style={{ display:'flex', flexDirection:'column', gap:0, maxWidth:900, margin:'0 auto', position:'relative' }}>
-        {/* Vertical line */}
-        <div style={{ position:'absolute', left:'50%', top:0, bottom:0, width:1, background:'linear-gradient(to bottom, transparent, rgba(245,166,35,0.2) 10%, rgba(245,166,35,0.2) 90%, transparent)', transform:'translateX(-50%)' }}/>
+      {/* Zig-zag on desktop; on phones the stylesheet folds this into a single
+          left-hand rail, because two 50% columns leave ~120px per side. */}
+      <div className="process-rail">
+        <div className="process-line" />
 
         {STEPS.map((s, i) => (
-          <div key={s.n} className="reveal" style={{ transitionDelay:`${i*0.1}s`, display:'flex', alignItems:'center', gap:0, flexDirection: i%2===0 ? 'row' : 'row-reverse' }}>
-            <div style={{ flex:1, padding:'32px 40px', textAlign: i%2===0 ? 'right' : 'left' }}>
+          <div key={s.n} className="process-row reveal" data-side={i % 2 === 0 ? 'l' : 'r'} style={{ transitionDelay:`${i*0.1}s` }}>
+            <div className="process-text">
               <div style={{ fontSize:10, letterSpacing:4, textTransform:'uppercase', color:'#F5A623', marginBottom:8 }}>{s.n}</div>
-              <h3 className="font-cormorant text-cream" style={{ fontSize:22, marginBottom:8, fontWeight:400 }}>{s.title}</h3>
-              <p className="font-jost text-silver" style={{ fontSize:13, lineHeight:1.9, fontWeight:300 }}>{s.desc}</p>
+              <h3 className="font-cormorant text-cream" style={{ fontSize:'clamp(19px,5vw,22px)', marginBottom:8, fontWeight:400 }}>{s.title}</h3>
+              <p className="font-jost text-silver" style={{ fontSize:'clamp(13px,3.4vw,14px)', lineHeight:1.9, fontWeight:300 }}>{s.desc}</p>
             </div>
-            {/* Center dot */}
-            <div style={{ width:40, height:40, borderRadius:'50%', border:'1px solid rgba(245,166,35,0.35)', background:'#0A0A0A', display:'flex', alignItems:'center', justifyContent:'center', flexShrink:0, zIndex:1 }}>
+
+            <div className="process-dot">
               <div style={{ width:10, height:10, borderRadius:'50%', background:'#F5A623' }}/>
             </div>
-            <div style={{ flex:1 }}/>
+
+            <div className="process-spacer" />
           </div>
         ))}
       </div>

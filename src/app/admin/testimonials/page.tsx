@@ -53,7 +53,7 @@ export default function TestimonialsPage() {
   const inputClass = "w-full bg-[#1C1C1C] border border-white/10 rounded px-3 py-2.5 text-sm text-white/80 placeholder:text-white/20 focus:outline-none focus:border-[#F5A623]"
 
   return (
-    <div className="p-8">
+    <div className="p-4 sm:p-6 lg:p-8">
       <h1 className="text-2xl font-semibold text-white mb-8">Testimonials</h1>
 
       {/* Form */}

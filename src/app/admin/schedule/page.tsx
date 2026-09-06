@@ -94,7 +94,7 @@ export default function ScheduleAdminPage() {
   const past      = bookings.filter(b => b.event_date < now  || b.status === 'cancelled')
 
   return (
-    <div style={{ padding:32, cursor:'default' }}>
+    <div style={{ padding:'clamp(16px, 4vw, 32px)', cursor:'default' }}>
       {/* Header */}
       <div style={{ display:'flex', justifyContent:'space-between', alignItems:'center', marginBottom:28 }}>
         <div>
@@ -107,7 +107,7 @@ export default function ScheduleAdminPage() {
       </div>
 
       {/* Stats */}
-      <div style={{ display:'grid', gridTemplateColumns:'repeat(3,1fr)', gap:12, marginBottom:28 }}>
+      <div className="admin-cols-3" style={{ marginBottom:28 }}>
         {[
           { label:'Upcoming', val: upcoming.length, color:'#F5A623' },
           { label:'Confirmed',val: upcoming.filter(b=>b.status==='confirmed').length, color:'#4CAF50' },
@@ -203,12 +203,12 @@ export default function ScheduleAdminPage() {
       {/* Add/Edit Modal */}
       {showForm && (
         <div style={{ position:'fixed', inset:0, background:'rgba(0,0,0,0.75)', display:'flex', alignItems:'center', justifyContent:'center', zIndex:1000, cursor:'default' }} onClick={e=>{ if(e.target===e.currentTarget) setShowForm(false) }}>
-          <div style={{ background:'#1A1A1A', border:'1px solid rgba(255,255,255,0.1)', borderRadius:12, padding:32, width:'100%', maxWidth:520, maxHeight:'90vh', overflowY:'auto' }}>
+          <div style={{ background:'#1A1A1A', border:'1px solid rgba(255,255,255,0.1)', borderRadius:12, padding:'clamp(20px, 5vw, 32px)', width:'100%', maxWidth:520, maxHeight:'85vh', overflowY:'auto' }}>
             <h2 style={{ fontSize:18, fontWeight:500, color:'#FAF8F4', marginBottom:24 }}>
               {editing ? 'Edit Event' : 'Add New Event'}
             </h2>
             <form onSubmit={handleSave}>
-              <div style={{ display:'grid', gridTemplateColumns:'1fr 1fr', gap:'18px 16px' }}>
+              <div className="admin-cols-2">
                 <div style={{ gridColumn:'1/-1' }}>
                   <label style={labelStyle}>Couple Name *</label>
                   <input style={inputStyle} placeholder="e.g. Priya & Arjun" required value={form.couple_name} onChange={e=>set('couple_name',e.target.value)}

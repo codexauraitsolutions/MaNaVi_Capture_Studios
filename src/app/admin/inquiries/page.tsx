@@ -70,7 +70,7 @@ export default function InquiriesPage() {
   }
 
   return (
-    <div className="p-8">
+    <div className="p-4 sm:p-6 lg:p-8">
       <div className="mb-8">
         <h1 className="text-2xl font-semibold text-white">Inquiries</h1>
         <p className="text-white/40 text-sm mt-1">{inquiries.length} inquiries</p>

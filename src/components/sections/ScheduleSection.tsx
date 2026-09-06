@@ -46,7 +46,6 @@ function countdown(s: string) {
 
 // Fixed dot positions along the S-curve for up to 8 events
 // These match the SVG wave path: viewBox="0 0 1200 300"
-// Wave: starts bottom-left, curves up (peak ~x=300,y=60), back down (valley ~x=600,y=240), up again (peak ~x=900,y=60), back to bottom-right
 const WAVE_POSITIONS = [
   { x: 120, y: 240 },  // bottom left
   { x: 270, y: 130 },  // ascending
@@ -62,6 +61,8 @@ const WAVE_POSITIONS = [
 function getMonthY(y: number) {
   return y > 180 ? y + 38 : y - 36
 }
+
+const ROAD_PATH = 'M 20,240 C 80,240 140,240 180,180 C 220,120 240,60 320,60 C 400,60 420,120 460,180 C 500,240 540,240 600,240 C 660,240 700,240 740,180 C 780,120 800,60 880,60 C 960,60 980,120 1020,180 C 1060,240 1100,240 1180,240'
 
 export default function ScheduleSection({ bookings }: { bookings: Booking[] }) {
   const [active, setActive] = useState<string | null>(null)
@@ -81,7 +82,6 @@ export default function ScheduleSection({ bookings }: { bookings: Booking[] }) {
   const visible = bookings.slice(0, 8)
   const pts = WAVE_POSITIONS.slice(0, visible.length)
 
-  // Active booking
   const activeBooking = visible.find(b => b.id === active) || null
 
   // Collect unique month labels
@@ -98,27 +98,29 @@ export default function ScheduleSection({ bookings }: { bookings: Booking[] }) {
   return (
     <section
       id="schedule"
-      style={{ padding: '100px 0 70px', background: 'linear-gradient(180deg,#0A0A0A 0%,#0C1018 60%,#0A0A0A 100%)', position: 'relative', overflow: 'hidden' }}
+      style={{
+        paddingTop: 'clamp(72px,11vw,100px)', paddingBottom: 'clamp(56px,8vw,70px)',
+        background: 'linear-gradient(180deg,#0A0A0A 0%,#0C1018 60%,#0A0A0A 100%)',
+        position: 'relative', overflow: 'hidden',
+      }}
     >
       {/* Header */}
-      <div style={{ padding: '0 80px', marginBottom: 32 }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 14, fontSize: 10, letterSpacing: 6, textTransform: 'uppercase', color: '#F5A623' }}>
-          <span style={{ width: 32, height: 1, background: '#F5A623', display: 'block' }} />
+      <div className="px-page" style={{ marginBottom: 32 }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 14, fontSize: 'clamp(9px,2.4vw,10px)', letterSpacing: 'clamp(3px,1.2vw,6px)', textTransform: 'uppercase', color: '#F5A623' }}>
+          <span style={{ width: 32, height: 1, background: '#F5A623', display: 'block', flexShrink: 0 }} />
           Upcoming Events
         </div>
-        <h2 style={{ fontFamily: 'var(--font-cormorant)', fontWeight: 300, fontSize: 'clamp(38px,4vw,64px)', color: '#FAF8F4', lineHeight: 1.05, margin: 0 }}>
+        <h2 style={{ fontFamily: 'var(--font-cormorant)', fontWeight: 300, fontSize: 'clamp(32px,8vw,64px)', color: '#FAF8F4', lineHeight: 1.08, margin: 0 }}>
           Our <em style={{ fontStyle: 'italic', color: '#F5A623' }}>Booking</em> Roadmap
         </h2>
       </div>
 
-      {/* Roadmap SVG */}
-      <div style={{ position: 'relative', width: '100%' }}>
-        <svg
-          width="100%"
-          viewBox="0 0 1200 300"
-          preserveAspectRatio="xMidYMid meet"
-          style={{ display: 'block', overflow: 'visible' }}
-        >
+      {/* ── Desktop / tablet: the S-curve roadmap ───────────────────────
+          A 1200x300 viewBox scaled to a 375px screen makes the dots ~6px
+          across and the labels unreadable, so phones get the list below
+          instead of a shrunken copy of this.                            */}
+      <div className="hidden md:block" style={{ position: 'relative', width: '100%' }}>
+        <svg width="100%" viewBox="0 0 1200 300" preserveAspectRatio="xMidYMid meet" style={{ display: 'block', overflow: 'visible' }}>
           <defs>
             <marker id="sc-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
               <path d="M2 1L8 5L2 9" fill="none" stroke="rgba(245,166,35,0.55)" strokeWidth="1.5" strokeLinecap="round"/>
@@ -126,33 +128,17 @@ export default function ScheduleSection({ bookings }: { bookings: Booking[] }) {
           </defs>
 
           {/* S-curve road — 3 layers for depth */}
-          {/* Outer glow */}
+          <path d={ROAD_PATH} fill="none" stroke="rgba(255,255,255,0.05)" strokeWidth="64" strokeLinecap="round"/>
+          <path d={ROAD_PATH} fill="none" stroke="#0C1018" strokeWidth="56" strokeLinecap="round"/>
           <path
-            d="M 20,240 C 80,240 140,240 180,180 C 220,120 240,60 320,60 C 400,60 420,120 460,180 C 500,240 540,240 600,240 C 660,240 700,240 740,180 C 780,120 800,60 880,60 C 960,60 980,120 1020,180 C 1060,240 1100,240 1180,240"
-            fill="none" stroke="rgba(255,255,255,0.05)" strokeWidth="64" strokeLinecap="round"
-          />
-          {/* Dark fill */}
-          <path
-            d="M 20,240 C 80,240 140,240 180,180 C 220,120 240,60 320,60 C 400,60 420,120 460,180 C 500,240 540,240 600,240 C 660,240 700,240 740,180 C 780,120 800,60 880,60 C 960,60 980,120 1020,180 C 1060,240 1100,240 1180,240"
-            fill="none" stroke="#0C1018" strokeWidth="56" strokeLinecap="round"
-          />
-          {/* Dashed center line */}
-          <path
-            d="M 20,240 C 80,240 140,240 180,180 C 220,120 240,60 320,60 C 400,60 420,120 460,180 C 500,240 540,240 600,240 C 660,240 700,240 740,180 C 780,120 800,60 880,60 C 960,60 980,120 1020,180 C 1060,240 1100,240 1175,240"
-            fill="none" stroke="rgba(245,166,35,0.22)" strokeWidth="2"
-            strokeDasharray="14 10" strokeLinecap="round"
-            markerEnd="url(#sc-arr)"
+            d={ROAD_PATH} fill="none" stroke="rgba(245,166,35,0.22)" strokeWidth="2"
+            strokeDasharray="14 10" strokeLinecap="round" markerEnd="url(#sc-arr)"
           />
 
           {/* Month labels */}
           {monthLabels.map((ml) => (
-            <text
-              key={ml.label}
-              x={ml.x}
-              y={ml.y}
-              textAnchor="middle"
-              style={{ fontSize: 11, letterSpacing: 4, fill: 'rgba(255,255,255,0.2)', fontFamily: 'var(--font-jost,sans-serif)', textTransform: 'uppercase' }}
-            >
+            <text key={ml.label} x={ml.x} y={ml.y} textAnchor="middle"
+              style={{ fontSize: 11, letterSpacing: 4, fill: 'rgba(255,255,255,0.2)', fontFamily: 'var(--font-jost,sans-serif)', textTransform: 'uppercase' }}>
               {ml.label}
             </text>
           ))}
@@ -162,34 +148,14 @@ export default function ScheduleSection({ bookings }: { bookings: Booking[] }) {
             const { x, y } = pts[i]
             const col = STATUS_COLOR[b.status] || '#F5A623'
             const isActive = active === b.id
-            // Date label: above dot if dot is high (y<150), below if low
-            const labelY = y < 150 ? y - 28 : y - 28
-
             return (
-              <g
-                key={b.id}
-                data-dot={b.id}
-                style={{ cursor: 'pointer' }}
-                onClick={(e) => {
-                  e.stopPropagation()
-                  setActive(prev => prev === b.id ? null : b.id)
-                }}
-              >
-                {/* Active pulse ring */}
-                {isActive && (
-                  <circle cx={x} cy={y} r={26} fill="none" stroke={col} strokeWidth={1} opacity={0.4} />
-                )}
-                {/* Outer ring */}
+              <g key={b.id} data-dot={b.id} style={{ cursor: 'pointer' }}
+                onClick={(e) => { e.stopPropagation(); setActive(prev => prev === b.id ? null : b.id) }}>
+                {isActive && <circle cx={x} cy={y} r={26} fill="none" stroke={col} strokeWidth={1} opacity={0.4} />}
                 <circle cx={x} cy={y} r={20} fill={`${col}18`} stroke={col} strokeWidth={isActive ? 2 : 1.5} />
-                {/* Inner dot */}
                 <circle cx={x} cy={y} r={8} fill={col} />
-                {/* Date label */}
-                <text
-                  x={x}
-                  y={labelY}
-                  textAnchor="middle"
-                  style={{ fontSize: 13, fill: isActive ? '#FAF8F4' : 'rgba(255,255,255,0.55)', fontFamily: 'var(--font-jost,sans-serif)', fontWeight: '400' }}
-                >
+                <text x={x} y={y - 28} textAnchor="middle"
+                  style={{ fontSize: 13, fill: isActive ? '#FAF8F4' : 'rgba(255,255,255,0.55)', fontFamily: 'var(--font-jost,sans-serif)', fontWeight: '400' }}>
                   {formatDateShort(b.event_date)}
                 </text>
               </g>
@@ -203,13 +169,11 @@ export default function ScheduleSection({ bookings }: { bookings: Booking[] }) {
             id="sched-popup"
             onClick={e => e.stopPropagation()}
             style={{
-              position: 'absolute',
-              left: '50%',
-              top: '50%',
+              position: 'absolute', left: '50%', top: '50%',
               transform: 'translate(-50%, -55%)',
-              width: 300,
+              width: 'min(300px, calc(100vw - 40px))',
               background: '#0D1520',
-              border: `1px solid rgba(245,166,35,0.3)`,
+              border: '1px solid rgba(245,166,35,0.3)',
               borderRadius: 14,
               padding: '24px 26px 22px',
               zIndex: 30,
@@ -217,43 +181,31 @@ export default function ScheduleSection({ bookings }: { bookings: Booking[] }) {
               animation: 'scPopIn 0.18s cubic-bezier(0.34,1.56,0.64,1)',
             }}
           >
-            {/* Close */}
-            <button
-              onClick={() => setActive(null)}
-              style={{ position: 'absolute', top: 14, right: 16, background: 'none', border: 'none', color: 'rgba(255,255,255,0.25)', fontSize: 18, cursor: 'pointer', lineHeight: 1, padding: 0 }}
-            >
+            <button onClick={() => setActive(null)} aria-label="Close"
+              style={{ position: 'absolute', top: 8, right: 10, background: 'none', border: 'none', color: 'rgba(255,255,255,0.25)', fontSize: 18, cursor: 'pointer', lineHeight: 1, width: 32, height: 32 }}>
               ×
             </button>
 
-            {/* Date */}
             <div style={{ fontSize: 11, letterSpacing: 3, color: '#F5A623', marginBottom: 10, fontFamily: 'var(--font-jost,sans-serif)' }}>
               {formatDateFull(activeBooking.event_date)}
             </div>
-
-            {/* Couple name */}
-            <div style={{ fontFamily: 'var(--font-cormorant)', fontSize: 26, fontStyle: 'italic', color: '#FAF8F4', lineHeight: 1.15, marginBottom: 16 }}>
+            <div style={{ fontFamily: 'var(--font-cormorant)', fontSize: 26, fontStyle: 'italic', color: '#FAF8F4', lineHeight: 1.15, marginBottom: 16, overflowWrap: 'anywhere' }}>
               {activeBooking.couple_name}
             </div>
-
-            {/* Location */}
             {(activeBooking.venue || activeBooking.city) && (
-              <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 8 }}>
+              <div style={{ display: 'flex', alignItems: 'flex-start', gap: 8, marginBottom: 8 }}>
                 <span style={{ fontSize: 14 }}>📍</span>
-                <span style={{ fontSize: 13, color: 'rgba(255,255,255,0.4)', fontFamily: 'var(--font-jost,sans-serif)' }}>
+                <span style={{ fontSize: 13, color: 'rgba(255,255,255,0.4)', fontFamily: 'var(--font-jost,sans-serif)', overflowWrap: 'anywhere' }}>
                   {[activeBooking.venue, activeBooking.city].filter(Boolean).join(', ')}
                 </span>
               </div>
             )}
-
-            {/* Event type */}
             <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 18 }}>
               <span style={{ fontSize: 14 }}>{EVENT_ICONS[activeBooking.event_type] || '📷'}</span>
               <span style={{ fontSize: 13, color: 'rgba(255,255,255,0.4)', fontFamily: 'var(--font-jost,sans-serif)' }}>
                 {activeBooking.event_type}
               </span>
             </div>
-
-            {/* Status badge */}
             <div style={{
               display: 'inline-block', fontSize: 10, letterSpacing: 3, textTransform: 'uppercase',
               padding: '5px 14px', borderRadius: 5, marginBottom: 12,
@@ -264,8 +216,6 @@ export default function ScheduleSection({ bookings }: { bookings: Booking[] }) {
             }}>
               {activeBooking.status}
             </div>
-
-            {/* Countdown */}
             <div style={{
               fontSize: 12, letterSpacing: 3, textTransform: 'uppercase',
               color: countdown(activeBooking.event_date).urgent ? '#F5A623' : 'rgba(255,255,255,0.22)',
@@ -277,8 +227,54 @@ export default function ScheduleSection({ bookings }: { bookings: Booking[] }) {
         )}
       </div>
 
+      {/* ── Phones: the same data as a readable vertical timeline ─────── */}
+      <div className="md:hidden px-page" style={{ position: 'relative' }}>
+        {/* The rail the markers sit on */}
+        <span style={{ position: 'absolute', left: 'calc(var(--page-x) + 7px)', top: 20, bottom: 20, width: 1, background: 'linear-gradient(to bottom, transparent, rgba(245,166,35,0.25) 8%, rgba(245,166,35,0.25) 92%, transparent)' }}/>
+        <ol style={{ listStyle: 'none', margin: 0, padding: 0, position: 'relative' }}>
+        {visible.map(b => {
+          const col = STATUS_COLOR[b.status] || '#F5A623'
+          const cd  = countdown(b.event_date)
+          return (
+            <li key={b.id} style={{ display: 'flex', gap: 16, marginBottom: 14 }}>
+              <div style={{ width: 15, flexShrink: 0, display: 'flex', justifyContent: 'center', paddingTop: 20 }}>
+                <span style={{ width: 15, height: 15, borderRadius: '50%', background: `${col}22`, border: `1.5px solid ${col}`, display: 'block', position: 'relative', zIndex: 1 }}/>
+              </div>
+              <div style={{ flex: 1, minWidth: 0, background: 'rgba(13,21,32,0.85)', border: '1px solid rgba(245,166,35,0.14)', borderRadius: 12, padding: '16px 18px' }}>
+                <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: 10, marginBottom: 8, flexWrap: 'wrap' }}>
+                  <span style={{ fontSize: 11, letterSpacing: 3, color: '#F5A623', fontFamily: 'var(--font-jost,sans-serif)' }}>
+                    {formatDateFull(b.event_date)}
+                  </span>
+                  <span style={{ fontSize: 10, letterSpacing: 2, textTransform: 'uppercase', color: cd.urgent ? '#F5A623' : 'rgba(255,255,255,0.28)', fontFamily: 'var(--font-jost,sans-serif)' }}>
+                    {cd.label}
+                  </span>
+                </div>
+                <div style={{ fontFamily: 'var(--font-cormorant)', fontSize: 22, fontStyle: 'italic', color: '#FAF8F4', lineHeight: 1.2, marginBottom: 10, overflowWrap: 'anywhere' }}>
+                  {b.couple_name}
+                </div>
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px 14px', fontSize: 12, color: 'rgba(255,255,255,0.42)', fontFamily: 'var(--font-jost,sans-serif)' }}>
+                  {(b.venue || b.city) && (
+                    <span style={{ overflowWrap: 'anywhere' }}>📍 {[b.venue, b.city].filter(Boolean).join(', ')}</span>
+                  )}
+                  <span>{EVENT_ICONS[b.event_type] || '📷'} {b.event_type}</span>
+                </div>
+                <div style={{
+                  display: 'inline-block', marginTop: 12, fontSize: 9, letterSpacing: 3, textTransform: 'uppercase',
+                  padding: '4px 12px', borderRadius: 5,
+                  background: `${col}20`, color: col, border: `1px solid ${col}50`,
+                  fontFamily: 'var(--font-jost,sans-serif)',
+                }}>
+                  {b.status}
+                </div>
+              </div>
+            </li>
+          )
+        })}
+        </ol>
+      </div>
+
       {/* Legend + CTA */}
-      <div style={{ padding: '16px 80px 0', display: 'flex', alignItems: 'center', gap: 24, borderTop: '1px solid rgba(255,255,255,0.05)', marginTop: 4 }}>
+      <div className="px-page" style={{ paddingTop: 16, display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '12px 24px', borderTop: '1px solid rgba(255,255,255,0.05)', marginTop: 20 }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
           <div style={{ width: 8, height: 8, borderRadius: '50%', background: '#F5A623' }} />
           <span style={{ fontSize: 10, color: 'rgba(255,255,255,0.25)', letterSpacing: 2, textTransform: 'uppercase', fontFamily: 'var(--font-jost,sans-serif)' }}>Confirmed</span>
@@ -287,7 +283,7 @@ export default function ScheduleSection({ bookings }: { bookings: Booking[] }) {
           <div style={{ width: 8, height: 8, borderRadius: '50%', background: '#1A5FA8' }} />
           <span style={{ fontSize: 10, color: 'rgba(255,255,255,0.25)', letterSpacing: 2, textTransform: 'uppercase', fontFamily: 'var(--font-jost,sans-serif)' }}>Tentative</span>
         </div>
-        <a href="#contact" style={{ marginLeft: 'auto', fontSize: 10, color: 'rgba(245,166,35,0.55)', letterSpacing: 3, textTransform: 'uppercase', textDecoration: 'none', fontFamily: 'var(--font-jost,sans-serif)' }}>
+        <a href="#contact" style={{ marginLeft: 'auto', fontSize: 10, color: 'rgba(245,166,35,0.55)', letterSpacing: 3, textTransform: 'uppercase', textDecoration: 'none', fontFamily: 'var(--font-jost,sans-serif)', whiteSpace: 'nowrap' }}>
           Book Your Date →
         </a>
       </div>
