@@ -11,7 +11,8 @@ const FALLBACKS = [
 
 export default function GalleryStrip({ images }: { images: SiteImage[] }) {
   const items = images.length > 0
-    ? images.map(img => ({ src: img.thumbnail_url || img.original_url, tag: img.tags?.[0] || img.section, label: img.caption || img.couple_name || 'Wedding' }))
+    // Tag + label are typed in Admin → Images → Edit; empty values are simply not shown
+    ? images.map(img => ({ src: img.thumbnail_url || img.original_url, tag: img.tags?.[0] || '', label: img.caption || img.couple_name || '' }))
     : FALLBACKS
 
   // Hover-to-expand on desktop; a snap-scrolling rail on phones, where five
@@ -21,13 +22,17 @@ export default function GalleryStrip({ images }: { images: SiteImage[] }) {
     <div className="gallery-strip no-scrollbar">
       {items.map((item, i) => (
         <div key={i} className="gallery-item">
-          <img src={item.src} alt={item.label} loading="lazy" />
-          <div style={{ position:'absolute', top:12, left:12, background:'rgba(10,10,10,0.7)', color:'#F5A623', fontSize:9, letterSpacing:3, textTransform:'uppercase', padding:'4px 10px', maxWidth:'calc(100% - 24px)', overflow:'hidden', textOverflow:'ellipsis', whiteSpace:'nowrap' }}>
-            {item.tag}
-          </div>
-          <div style={{ position:'absolute', bottom:0, left:0, right:0, background:'linear-gradient(to top, rgba(10,10,10,0.85), transparent)', padding:'20px 18px 18px' }}>
-            <div className="font-cormorant italic text-cream" style={{ fontSize:'clamp(14px,3.8vw,16px)' }}>{item.label}</div>
-          </div>
+          <img src={item.src} alt={item.label || 'Wedding photography'} loading="lazy" />
+          {item.tag && (
+            <div style={{ position:'absolute', top:12, left:12, background:'rgba(10,10,10,0.7)', color:'#F5A623', fontSize:9, letterSpacing:3, textTransform:'uppercase', padding:'4px 10px', maxWidth:'calc(100% - 24px)', overflow:'hidden', textOverflow:'ellipsis', whiteSpace:'nowrap' }}>
+              {item.tag}
+            </div>
+          )}
+          {item.label && (
+            <div style={{ position:'absolute', bottom:0, left:0, right:0, background:'linear-gradient(to top, rgba(10,10,10,0.85), transparent)', padding:'20px 18px 18px' }}>
+              <div className="font-cormorant italic text-cream" style={{ fontSize:'clamp(14px,3.8vw,16px)' }}>{item.label}</div>
+            </div>
+          )}
         </div>
       ))}
     </div>

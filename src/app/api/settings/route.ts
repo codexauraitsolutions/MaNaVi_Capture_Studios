@@ -5,6 +5,9 @@ import { NextRequest, NextResponse } from 'next/server'
 import { supabase, getSupabaseAdmin } from '@/lib/supabase'
 import { requireAdmin } from '@/lib/requireAdmin'
 
+// Never prerender — a static build makes Vercel reject PUT with 405
+export const dynamic = 'force-dynamic'
+
 // GET — PUBLIC (website needs site settings)
 export async function GET() {
   const { data, error } = await supabase.from('settings').select('key,value')

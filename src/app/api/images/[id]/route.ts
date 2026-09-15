@@ -2,7 +2,8 @@
 // ✅ SECURED — PUT and DELETE require logged-in admin
 import { NextRequest, NextResponse } from 'next/server'
 import { getSupabaseAdmin } from '@/lib/supabase'
-import { deleteFromCloudinary } from '@/lib/cloudinary'
+import { revalidatePath } from 'next/cache'
+import { IMAGE_ROOT, deletePrefix } from '@/lib/s3'
 import { requireAdmin } from '@/lib/requireAdmin'   // ← NEW
 
 // PUT /api/images/[id]
@@ -30,6 +31,7 @@ export async function PUT(req: NextRequest, { params }: { params: { id: string }
       .single()
 
     if (error) throw error
+    revalidatePath('/')
     return NextResponse.json({ success: true, image: data })
   } catch (err: unknown) {
     const message = err instanceof Error ? err.message : 'Update failed'
@@ -51,10 +53,12 @@ export async function DELETE(req: NextRequest, { params }: { params: { id: strin
 
     if (fetchErr || !image) return NextResponse.json({ success: false, message: 'Image not found' }, { status: 404 })
 
-    if (image.public_id) await deleteFromCloudinary(image.public_id)
+    // S3 uploads store their folder prefix; older (legacy) rows only have the DB record removed
+    if (image.public_id?.startsWith(`${IMAGE_ROOT}/`)) await deletePrefix(image.public_id)
 
     const { error } = await getSupabaseAdmin().from('images').delete().eq('id', params.id)
     if (error) throw error
+    revalidatePath('/')
 
     return NextResponse.json({ success: true })
   } catch (err: unknown) {

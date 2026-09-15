@@ -1,9 +1,15 @@
 import AdminAuthGuard from '@/components/admin/AdminAuthGuard'
 import AdminSidebar   from '@/components/admin/AdminSidebar'
+import { Toaster }    from 'react-hot-toast'
 
 export default function AdminLayout({ children }: { children: React.ReactNode }) {
   return (
     <AdminAuthGuard>
+      {/* Required for toast() messages to appear on admin pages */}
+      <Toaster
+        position="top-right"
+        toastOptions={{ style: { background: '#1C1C1C', color: '#FAF8F4', border: '1px solid rgba(255,255,255,0.1)', fontSize: 13 } }}
+      />
       <div
         className="admin-page"
         style={{

@@ -6,7 +6,9 @@ const nextConfig = {
         unoptimized: true, // only if you have image issues
 
     remotePatterns: [
-      { protocol: 'https', hostname: 'res.cloudinary.com' },
+      { protocol: 'https', hostname: '**.amazonaws.com' },       // S3 uploads
+      { protocol: 'https', hostname: '**.cloudfront.net' },      // optional CDN in front of S3
+      { protocol: 'https', hostname: 'res.cloudinary.com' },     // legacy images uploaded before S3
       { protocol: 'https', hostname: 'images.unsplash.com' },
     ],
   },

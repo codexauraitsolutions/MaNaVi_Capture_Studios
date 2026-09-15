@@ -3,7 +3,9 @@
 // ✅ Any write operations are protected
 import { NextRequest, NextResponse } from 'next/server'
 import { supabase, getSupabaseAdmin } from '@/lib/supabase'
-import { deleteFromCloudinary } from '@/lib/cloudinary'
+
+// Always query fresh — never serve a cached image list
+export const dynamic = 'force-dynamic'
 
 // GET /api/images — PUBLIC (website gallery reads this)
 export async function GET(req: NextRequest) {

@@ -19,11 +19,8 @@ export default function HeroSection({ settings, heroImages }: {
     heroImages[1]?.thumbnail_url || heroImages[1]?.original_url || FALLBACK_MOSAIC[1],
     heroImages[2]?.thumbnail_url || heroImages[2]?.original_url || FALLBACK_MOSAIC[2],
   ]
-  const mosaicLabels = [
-    heroImages[0]?.couple_name || heroImages[0]?.caption || 'Wedding',
-    heroImages[1]?.couple_name || heroImages[1]?.caption || 'Wedding',
-    heroImages[2]?.couple_name || heroImages[2]?.caption || 'Wedding',
-  ]
+  // Label typed in Admin → Images → Edit (caption), else couple name; empty = no label shown
+  const mosaicLabels = [0, 1, 2].map(i => heroImages[i]?.caption || heroImages[i]?.couple_name || '')
 
   return (
     <section
@@ -96,9 +93,9 @@ export default function HeroSection({ settings, heroImages }: {
         >
           {mosaicSrcs.map((src, i) => (
             <div key={i} className="relative flex-shrink-0 overflow-hidden rounded-sm" style={{ width:'42vw', aspectRatio:'3/4', scrollSnapAlign:'start' }}>
-              <Image src={src} alt={mosaicLabels[i]} fill sizes="45vw" priority className="object-cover" style={{ filter:'brightness(0.8) saturate(0.75)' }}/>
+              <Image src={src} alt={mosaicLabels[i] || 'Wedding photography'} fill sizes="45vw" priority className="object-cover" style={{ filter:'brightness(0.8) saturate(0.75)' }}/>
               <div className="absolute inset-0" style={{ background:'linear-gradient(to top, rgba(10,10,10,0.72) 0%, transparent 55%)' }}/>
-              <div className="absolute bottom-2 left-2 right-2 font-cormorant italic text-cream truncate" style={{ fontSize:12, opacity:0.85 }}>{mosaicLabels[i]}</div>
+              {mosaicLabels[i] && <div className="absolute bottom-2 left-2 right-2 font-cormorant italic text-cream truncate" style={{ fontSize:12, opacity:0.85 }}>{mosaicLabels[i]}</div>}
             </div>
           ))}
         </div>
@@ -108,9 +105,9 @@ export default function HeroSection({ settings, heroImages }: {
       <div className="hidden md:grid grid-cols-2 grid-rows-2 gap-2 relative z-10 p-20 pl-6 pt-28" style={{ animation:'fadeIn 1.6s ease both 0.3s' }}>
         {mosaicSrcs.map((src, i) => (
           <div key={i} className={`relative overflow-hidden rounded-sm ${i===0?'row-span-2':''}`}>
-            <Image src={src} alt={mosaicLabels[i]} fill sizes="(max-width: 1200px) 25vw, 300px" priority className="object-cover" style={{ filter:'brightness(0.8) saturate(0.75)', transition:'transform 0.7s' }}/>
+            <Image src={src} alt={mosaicLabels[i] || 'Wedding photography'} fill sizes="(max-width: 1200px) 25vw, 300px" priority className="object-cover" style={{ filter:'brightness(0.8) saturate(0.75)', transition:'transform 0.7s' }}/>
             <div className="absolute inset-0" style={{ background:'linear-gradient(to top, rgba(10,10,10,0.6) 0%, transparent 50%)' }}/>
-            <div className="absolute bottom-3 left-3 right-3 font-cormorant italic text-cream truncate" style={{ fontSize:13, opacity:0.8 }}>{mosaicLabels[i]}</div>
+            {mosaicLabels[i] && <div className="absolute bottom-3 left-3 right-3 font-cormorant italic text-cream truncate" style={{ fontSize:13, opacity:0.8 }}>{mosaicLabels[i]}</div>}
           </div>
         ))}
       </div>

@@ -1,5 +1,5 @@
 # 🚀 MaNaVi Capture Studios — Next.js Setup Guide
-## Next.js 14 + Supabase + Cloudinary
+## Next.js 14 + Supabase + AWS S3
 
 ---
 
@@ -28,10 +28,11 @@ NEXT_PUBLIC_SUPABASE_URL=         ← from Supabase Dashboard → Settings → A
 NEXT_PUBLIC_SUPABASE_ANON_KEY=    ← from Supabase Dashboard → Settings → API
 SUPABASE_SERVICE_ROLE_KEY=        ← from Supabase Dashboard → Settings → API
 
-NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME=  ← from Cloudinary Dashboard
-CLOUDINARY_API_KEY=                 ← from Cloudinary Dashboard
-CLOUDINARY_API_SECRET=              ← from Cloudinary Dashboard
-CLOUDINARY_UPLOAD_PRESET=idiots-photography-upload
+S3_REGION=ap-south-1                ← bucket region (Mumbai)
+S3_BUCKET=manavi-capture-studios-media
+S3_ACCESS_KEY_ID=                   ← IAM user access key (see "AWS S3 image storage" below)
+S3_SECRET_ACCESS_KEY=               ← IAM user secret key
+S3_PUBLIC_URL=                      ← optional, CloudFront domain
 ```
 
 ---
@@ -64,7 +65,7 @@ Open browser → http://localhost:3000
 1. Go to http://localhost:3000/admin/images
 2. Select section (hero / portfolio / gallery_strip)
 3. Drag & drop your photo
-4. It uploads to Cloudinary → saves to Supabase → appears on website instantly ✅
+4. It uploads to AWS S3 → saves to Supabase → appears on website instantly ✅
 
 ---
 
@@ -90,12 +91,12 @@ src/
 │   ├── globals.css           ← All custom CSS
 │   ├── admin/
 │   │   ├── dashboard/        ← Stats overview
-│   │   ├── images/           ← Upload & manage photos (Cloudinary)
+│   │   ├── images/           ← Upload & manage photos (S3)
 │   │   ├── testimonials/     ← Add/edit reviews
 │   │   ├── inquiries/        ← View contact form submissions
 │   │   └── settings/         ← Edit all site text
 │   └── api/
-│       ├── upload/           ← Handles Cloudinary uploads
+│       ├── upload/           ← Presigned S3 uploads + saving
 │       ├── images/           ← Images CRUD
 │       ├── testimonials/     ← Testimonials CRUD
 │       ├── inquiries/        ← Inquiries management
@@ -105,7 +106,7 @@ src/
 │   └── ui/                   ← Cursor effect, scroll reveal
 ├── lib/
 │   ├── supabase.ts           ← Database client + helpers
-│   └── cloudinary.ts        ← Image upload helper
+│   └── s3.ts                ← S3 storage helper
 └── types/
     └── index.ts              ← TypeScript types
 ```
@@ -117,16 +118,54 @@ src/
 ```
 You pick photo in admin
         ↓
-Upload API (/api/upload)
+Browser creates: original (untouched) + large (≤2560px) + thumb (≤900px WebP)
         ↓
-Cloudinary → stores original + creates WebP thumbnail
+/api/upload { action: 'presign' } → short-lived S3 upload URLs
         ↓
-Supabase → saves URLs + metadata to images table
+Browser uploads the 3 files directly to S3 (no Vercel 4.5MB limit)
         ↓
-Homepage → fetches from Supabase, shows Cloudinary image
+/api/upload { action: 'save' } → checks files exist in S3 → saves row in Supabase
         ↓
-Next.js Image → auto-optimizes for mobile/desktop
+Homepage refreshes automatically and shows the new photo first
 ```
+
+### S3 folder layout
+
+```
+manavi-capture-studios-media/
+└── images/
+    └── <section>/            hero, portfolio, gallery_strip, about_main, about_accent
+        └── <yyyy>/<mm>/
+            └── <uuid>/       one folder per photo (deleted together)
+                ├── original.jpg
+                ├── large.jpg     ← shown on the website
+                └── thumb.webp    ← grids + admin
+```
+
+---
+
+## AWS S3 image storage (one-time setup)
+
+Ready-made JSON files are in the `aws/` folder. If you pick a different bucket
+name, replace `manavi-capture-studios-media` inside those files.
+
+1. **Create the bucket** — AWS Console → S3 → *Create bucket*
+   - Name: `manavi-capture-studios-media` · Region: **Asia Pacific (Mumbai) ap-south-1**
+   - Object Ownership: *ACLs disabled*
+   - Block Public Access: untick **only** the two “…bucket policies” options (keep both ACL options ticked)
+   - Other settings: defaults → *Create bucket*
+2. **Public read for website images** — bucket → *Permissions* → *Bucket policy* → paste `aws/s3-bucket-policy.json`
+   (only the `images/` folder becomes public)
+3. **CORS (lets the admin panel upload)** — *Permissions* → *CORS* → paste `aws/s3-cors.json`
+4. **IAM user for the app** — IAM → *Users* → *Create user* `manavi-website-uploader` (no console access)
+   → *Attach policies directly* → *Create policy* → JSON → paste `aws/iam-upload-policy.json`
+   → name `ManaviSiteImagesUpload` → attach to the user
+5. **Access key** — user → *Security credentials* → *Create access key* → “Application running outside AWS”
+   → copy key ID + secret (secret is shown only once)
+6. **Environment variables** — add `S3_REGION`, `S3_BUCKET`, `S3_ACCESS_KEY_ID`, `S3_SECRET_ACCESS_KEY`
+   to `.env.local` **and** Vercel → Project → Settings → Environment Variables, then redeploy.
+   (Names are `S3_*`, not `AWS_*`, because Vercel reserves `AWS_*`.)
+7. *(Optional, later)* Put CloudFront in front of the bucket and set `S3_PUBLIC_URL=https://dxxxx.cloudfront.net`.
 
 ---
 
