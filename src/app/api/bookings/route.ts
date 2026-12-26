@@ -3,7 +3,7 @@
 // ✅ GET without public=true is SECURED
 // ✅ POST is SECURED — only admin can add bookings
 import { NextRequest, NextResponse } from 'next/server'
-import { getSupabaseAdmin } from '@/lib/supabase'
+import { getSupabaseAdmin, toPublicBooking } from '@/lib/supabase'
 import { requireAdmin } from '@/lib/requireAdmin'
 
 export async function GET(request: NextRequest) {
@@ -24,16 +24,16 @@ export async function GET(request: NextRequest) {
   let query = db
     .from('bookings')
     .select('*')
-    .gte('event_date', fromDate)
     .order('event_date', { ascending: true })
 
   if (publicOnly) {
-    query = query.eq('show_public', true).neq('status', 'cancelled')
+    // The website lists this month onwards; the admin Schedule gets every event
+    query = query.gte('event_date', fromDate).eq('show_public', true).neq('status', 'cancelled')
   }
 
   const { data, error } = await query
   if (error) return NextResponse.json({ success: false, error: error.message }, { status: 500 })
-  return NextResponse.json({ success: true, data })
+  return NextResponse.json({ success: true, data: publicOnly ? (data ?? []).map(toPublicBooking) : data })
 }
 
 export async function POST(request: NextRequest) {

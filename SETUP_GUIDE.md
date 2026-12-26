@@ -27,6 +27,7 @@ cd idiots-nextjs
 NEXT_PUBLIC_SUPABASE_URL=         ← from Supabase Dashboard → Settings → API
 NEXT_PUBLIC_SUPABASE_ANON_KEY=    ← from Supabase Dashboard → Settings → API
 SUPABASE_SERVICE_ROLE_KEY=        ← from Supabase Dashboard → Settings → API
+ADMIN_EMAILS=                     ← your admin login email(s), comma-separated
 
 S3_REGION=ap-south-1                ← bucket region (Mumbai)
 S3_BUCKET=manavi-capture-studios-media

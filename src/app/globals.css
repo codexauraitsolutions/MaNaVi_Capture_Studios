@@ -225,6 +225,14 @@ body::after {
   .service-card:hover { border-color: rgba(245,166,35,0.25) !important; transform: translateY(-4px); }
 }
 
+/* ── Services grid ──────────────────────────────────────────────────── */
+.services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; }
+@media (max-width: 1023px) {
+  .services-grid { grid-template-columns: repeat(2, 1fr); }
+  .services-grid > [data-core] { grid-column: 1 / -1; }
+}
+@media (max-width: 640px) { .services-grid { grid-template-columns: 1fr; } }
+
 /* ── Contact form ───────────────────────────────────────────────────── */
 .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 32px 28px; }
 @media (max-width: 640px) {

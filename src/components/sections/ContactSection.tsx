@@ -1,8 +1,9 @@
 'use client'
 import { useState } from 'react'
 import toast from 'react-hot-toast'
+import { EVENT_TYPES } from '@/lib/services'
+import { telHref } from '@/lib/seo'
 
-const EVENT_TYPES = ['Wedding','Pre-Wedding Shoot','Engagement','Destination Wedding','Traditional Ceremony']
 const BUDGETS     = ['Under ₹25,000','₹25,000 – ₹50,000','₹50,000 – ₹1,00,000','Above ₹1,00,000']
 
 const inputStyle: React.CSSProperties = {
@@ -33,6 +34,8 @@ export default function ContactSection({ settings }: { settings: Record<string,s
       const res  = await fetch('/api/inquiries', { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(form) })
       const data = await res.json()
       if (data.success) {
+        // Lets Google Analytics count inquiries; no personal details are sent
+        ;(window as { gtag?: (...a: unknown[]) => void }).gtag?.('event', 'generate_lead', { event_type: form.event_type })
         toast.success("Inquiry sent! We'll be in touch within 24 hours. 🎉")
         setForm({ name:'', email:'', phone:'', event_date:'', event_type:'Wedding', venue:'', budget:'', message:'' })
       } else {
@@ -63,7 +66,7 @@ export default function ContactSection({ settings }: { settings: Record<string,s
           Tell us about your special day and we&apos;ll craft a plan to capture every precious moment beautifully.
         </p>
         {([
-          { icon:'📞', label:'Call Us',  val: settings.phone1,  href: settings.phone1 ? `tel:${settings.phone1}` : undefined },
+          { icon:'📞', label:'Call Us',  val: settings.phone1,  href: settings.phone1 ? telHref(settings.phone1) : undefined },
           { icon:'✉️', label:'Email Us', val: settings.email,   href: settings.email  ? `mailto:${settings.email}` : undefined },
           { icon:'📍', label:'Based In', val: settings.address, href: undefined },
         ] as const).map(item => item.val && (
@@ -97,7 +100,7 @@ export default function ContactSection({ settings }: { settings: Record<string,s
             <input id="c-phone" name="phone" type="tel" inputMode="tel" autoComplete="tel" style={inputStyle} placeholder="+91 98765 43210" value={form.phone} onChange={e=>set('phone',e.target.value)} onFocus={focus} onBlur={blur}/>
           </div>
           <div style={{ minWidth:0 }}>
-            <label htmlFor="c-date" style={labelStyle}>Wedding Date</label>
+            <label htmlFor="c-date" style={labelStyle}>Event Date</label>
             <input id="c-date" name="event_date" style={{ ...inputStyle, colorScheme:'dark' }} type="date" value={form.event_date} onChange={e=>set('event_date',e.target.value)} onFocus={focus} onBlur={blur}/>
           </div>
           <div style={{ minWidth:0 }}>

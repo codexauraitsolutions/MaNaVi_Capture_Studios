@@ -65,7 +65,7 @@ export default function TestimonialsSection({ testimonials }: { testimonials: Te
 
             <div style={{ fontSize:12, fontWeight:500, letterSpacing:2, textTransform:'uppercase', color:'rgba(245,166,35,0.9)', overflowWrap:'anywhere' }}>{t.couple_name}</div>
             <div className="font-jost text-silver" style={{ fontSize:11, marginTop:4, fontWeight:300 }}>
-              {t.event_type} · {t.event_date} · {t.location}
+              {[t.event_type, t.event_date, t.location].filter(Boolean).join(' · ')}
             </div>
           </div>
         ))}

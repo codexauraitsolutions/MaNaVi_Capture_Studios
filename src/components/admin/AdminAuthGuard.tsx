@@ -2,6 +2,10 @@
 import { useEffect, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { createClient } from '@supabase/supabase-js'
+import SplashScreen from '@/components/ui/SplashScreen'
+import { BG, LOGO_SRC } from '@/components/ui/splashEngine'
+
+const SEEN_KEY = 'manavi-admin-opening'
 
 const supabase = createClient(
   process.env.NEXT_PUBLIC_SUPABASE_URL!,
@@ -11,13 +15,17 @@ const supabase = createClient(
 export default function AdminAuthGuard({ children }: { children: React.ReactNode }) {
   const router  = useRouter()
   const [ready, setReady] = useState(false)
+  const [opening, setOpening] = useState<'wait' | 'play' | 'done'>('wait')
 
   useEffect(() => {
+    setOpening(sessionStorage.getItem(SEEN_KEY) ? 'done' : 'play')
+
     // Check session on mount
     supabase.auth.getSession().then(({ data: { session } }) => {
       if (!session) {
         router.replace('/login')
       } else {
+        sessionStorage.setItem(SEEN_KEY, '1')
         setReady(true)
       }
     })
@@ -32,31 +40,22 @@ export default function AdminAuthGuard({ children }: { children: React.ReactNode
     return () => subscription.unsubscribe()
   }, [router])
 
+  // The website's own logo opening. It plays once per visit; click to skip.
+  // It covers the page, so the admin loads underneath while it plays.
+  const splash = opening === 'play' && (
+    <div onClick={() => setOpening('done')} title="Click to skip"><SplashScreen /></div>
+  )
+
   if (!ready) {
     return (
-      <div style={{
-        minHeight: '100vh',
-        background: '#0D0D0D',
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'center',
-        flexDirection: 'column',
-        gap: 16,
-        cursor: 'default',
-      }}>
-        {/* Spinner */}
-        <svg viewBox="0 0 60 60" width="48" height="48" style={{ animation: 'spin 1.5s linear infinite' }}>
-          <polygon points="30,4 58,56 2,56" fill="#F5A623" opacity="0.9"/>
-          <circle cx="30" cy="36" r="14" fill="#0D0D0D" stroke="#1A5FA8" strokeWidth="1.5"/>
-          <circle cx="30" cy="36" r="4" fill="#F5A623" opacity="0.6"/>
-        </svg>
-        <div style={{ color: 'rgba(255,255,255,0.25)', fontSize: 11, letterSpacing: 3, textTransform: 'uppercase' }}>
-          Checking auth...
-        </div>
-        <style>{`@keyframes spin { to { transform: rotate(360deg); } }`}</style>
+      <div className="admin-page" style={{ minHeight: '100vh', background: BG, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+        {opening === 'done' && (
+          <img src={LOGO_SRC} alt="MaNaVi Capture Studios" style={{ width: 'min(72vw, 420px)', height: 'auto' }} />
+        )}
+        {splash}
       </div>
     )
   }
 
-  return <>{children}</>
+  return <>{splash}{children}</>
 }

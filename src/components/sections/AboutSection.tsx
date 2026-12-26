@@ -29,7 +29,7 @@ export default function AboutSection({ settings, mainImage, accentImage }: {
         <div className="relative overflow-hidden rounded-sm group" style={{ aspectRatio: '3/4' }}>
           <Image
             src={mainSrc}
-            alt="Candid wedding photography by MaNaVi Capture Studios Hyderabad"
+            alt="Candid wedding photography by MaNaVi Capture Studios, Hyderabad and Vijayawada"
             fill
             sizes="(max-width: 767px) 78vw, 600px"
             className="object-cover transition-transform duration-700 group-hover:scale-[1.04]"
@@ -48,7 +48,7 @@ export default function AboutSection({ settings, mainImage, accentImage }: {
             border: 'clamp(4px, 1vw, 6px) solid #0A0A0A',
           }}
         >
-          <Image src={accentSrc} alt="Wedding detail shot by MaNaVi Capture Studios Hyderabad" fill sizes="(max-width: 767px) 40vw, 250px" className="object-cover" style={{ filter: 'saturate(0.7)' }} />
+          <Image src={accentSrc} alt="Wedding detail photographed by MaNaVi Capture Studios" fill sizes="(max-width: 767px) 40vw, 250px" className="object-cover" style={{ filter: 'saturate(0.7)' }} />
         </div>
 
         {/* Est badge */}

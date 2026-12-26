@@ -1,4 +1,6 @@
 'use client'
+import { LANDING_PAGES } from '@/lib/seo'
+
 export default function FooterSection({ settings }: { settings: Record<string,string> }) {
   const socials = [
     { href: settings.instagram_url, label:'Instagram' },
@@ -22,8 +24,13 @@ export default function FooterSection({ settings }: { settings: Record<string,st
             {settings.site_title || 'MaNaVi Capture Studios'}
           </div>
           <div className="font-jost" style={{ fontSize:10, letterSpacing:3, color:'rgba(250,248,244,0.3)', marginTop:6 }}>
-            Wedding Photographers · Hyderabad · Telangana
+            Wedding Photographers · Hyderabad · Vijayawada
           </div>
+          <nav aria-label="Cities and guides" style={{ display:'flex', flexWrap:'wrap', gap:'8px 20px', marginTop:18 }}>
+            {LANDING_PAGES.map(p => (
+              <a key={p.slug} href={`/${p.slug}`} className="social-link font-jost" style={{ fontSize:12, color:'rgba(250,248,244,0.55)', textDecoration:'none' }}>{p.heading.join(' ')}</a>
+            ))}
+          </nav>
         </div>
 
         {socials.length > 0 && (

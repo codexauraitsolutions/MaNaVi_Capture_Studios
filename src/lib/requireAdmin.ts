@@ -27,5 +27,9 @@ export async function requireAdmin(req: NextRequest) {
   const { data, error } = await supabase.auth.getUser(token)
   if (error || !data.user) return null
 
+  // Optional allowlist: when ADMIN_EMAILS is set, being logged in isn't enough
+  const allowed = (process.env.ADMIN_EMAILS || '').split(',').map(e => e.trim().toLowerCase()).filter(Boolean)
+  if (allowed.length && !allowed.includes((data.user.email || '').toLowerCase())) return null
+
   return data.user
 }

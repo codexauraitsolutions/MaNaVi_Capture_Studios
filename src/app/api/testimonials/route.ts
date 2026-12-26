@@ -1,13 +1,16 @@
 // src/app/api/testimonials/route.ts
-// ✅ GET is public — website shows testimonials
+// ✅ GET is public for shown testimonials; hidden ones need an admin login
 // ✅ POST is SECURED — only admin can add testimonials
 import { NextRequest, NextResponse } from 'next/server'
 import { supabase, getSupabaseAdmin } from '@/lib/supabase'
 import { requireAdmin } from '@/lib/requireAdmin'
 
 // GET — PUBLIC
-export async function GET() {
-  const { data, error } = await supabase.from('testimonials').select('*').order('sort_order')
+export async function GET(req: NextRequest) {
+  const admin = req.headers.get('authorization') ? await requireAdmin(req) : null
+  const { data, error } = admin
+    ? await getSupabaseAdmin().from('testimonials').select('*').order('sort_order')
+    : await supabase.from('testimonials').select('*').eq('active', true).order('sort_order')
   if (error) return NextResponse.json({ success: false, message: error.message }, { status: 500 })
   return NextResponse.json({ success: true, testimonials: data ?? [] })
 }

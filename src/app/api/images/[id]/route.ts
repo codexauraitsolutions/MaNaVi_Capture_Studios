@@ -7,7 +7,7 @@ import { IMAGE_ROOT, deletePrefix } from '@/lib/s3'
 import { requireAdmin } from '@/lib/requireAdmin'   // ← NEW
 
 // PUT /api/images/[id]
-export async function PUT(req: NextRequest, { params }: { params: { id: string } }) {
+export async function PUT(req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
   const user = await requireAdmin(req)
   if (!user) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
 
@@ -26,7 +26,7 @@ export async function PUT(req: NextRequest, { params }: { params: { id: string }
         sort_order:  body.sort_order,
         tags:        body.tags ?? [],
       })
-      .eq('id', params.id)
+      .eq('id', (await params).id)
       .select()
       .single()
 
@@ -40,7 +40,7 @@ export async function PUT(req: NextRequest, { params }: { params: { id: string }
 }
 
 // DELETE /api/images/[id]
-export async function DELETE(req: NextRequest, { params }: { params: { id: string } }) {
+export async function DELETE(req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
   const user = await requireAdmin(req)
   if (!user) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
 
@@ -48,7 +48,7 @@ export async function DELETE(req: NextRequest, { params }: { params: { id: strin
     const { data: image, error: fetchErr } = await getSupabaseAdmin()
       .from('images')
       .select('public_id')
-      .eq('id', params.id)
+      .eq('id', (await params).id)
       .single()
 
     if (fetchErr || !image) return NextResponse.json({ success: false, message: 'Image not found' }, { status: 404 })
@@ -56,7 +56,7 @@ export async function DELETE(req: NextRequest, { params }: { params: { id: strin
     // S3 uploads store their folder prefix; older (legacy) rows only have the DB record removed
     if (image.public_id?.startsWith(`${IMAGE_ROOT}/`)) await deletePrefix(image.public_id)
 
-    const { error } = await getSupabaseAdmin().from('images').delete().eq('id', params.id)
+    const { error } = await getSupabaseAdmin().from('images').delete().eq('id', (await params).id)
     if (error) throw error
     revalidatePath('/')
 

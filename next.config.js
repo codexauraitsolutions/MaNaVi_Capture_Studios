@@ -2,6 +2,7 @@
 // ✅ Added security headers — protects against clickjacking, XSS, sniffing attacks
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  devIndicators: false, // hide the Next.js logo in the corner during development
   images: {
         unoptimized: true, // only if you have image issues
 
@@ -27,10 +28,16 @@ const nextConfig = {
           { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
           // Disables features you don't use (camera, mic, location)
           { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=()' },
-          { key: 'Cache-Control',
-            value: 'no-cache, no-store, must-revalidate'},
         ],
       },
+      // Private pages and data are never stored; public pages use Next.js caching so they load faster
+      ...['/admin/:path*', '/api/:path*', '/login'].map(source => ({
+        source,
+        headers: [
+          { key: 'Cache-Control', value: 'no-cache, no-store, must-revalidate' },
+          { key: 'X-Robots-Tag', value: 'noindex, nofollow' },
+        ],
+      })),
     ]
   },
 }

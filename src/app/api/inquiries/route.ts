@@ -15,12 +15,21 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ success: false, message: 'Name and email are required' }, { status: 400 })
     }
 
-    const { error } = await supabase.from('inquiries').insert({
+    const inquiry = {
       name: name.trim(), email: email.trim(), phone,
       event_date: event_date || null,
       event_date_display: event_date,
       event_type, venue, city, budget, message, source: 'website',
-    })
+    }
+    let { error } = await supabase.from('inquiries').insert(inquiry)
+
+    // Until supabase/setup.sql has been run the database rejects newer event types
+    // (code 23514). Never lose a lead over that: save it as 'Other' and keep the type in the message.
+    if (error?.code === '23514') {
+      ({ error } = await supabase.from('inquiries').insert({
+        ...inquiry, event_type: 'Other', message: `[${event_type}] ${message}`.trim(),
+      }))
+    }
 
     if (error) throw error
     return NextResponse.json({ success: true, message: "Inquiry received! We'll be in touch within 24 hours." })

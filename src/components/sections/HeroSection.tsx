@@ -40,19 +40,19 @@ export default function HeroSection({ settings, heroImages }: {
         className="relative z-10 flex flex-col justify-center px-page md:px-20 pt-28 pb-16 md:pt-32 md:pb-20"
         style={{ animation:'fadeUp 1.2s cubic-bezier(0.16,1,0.3,1) both' }}
       >
-        <div
+        <h1
           className="flex items-center gap-3 mb-6 md:mb-7 text-gold font-jost font-light"
           style={{ fontSize:'clamp(9px,2.4vw,10px)', letterSpacing:'clamp(3px,1.2vw,6px)', textTransform:'uppercase' }}
         >
           <span className="block h-px bg-gold flex-shrink-0" style={{ width:'clamp(24px,7vw,40px)' }}/>
-          Wedding Photographer in Hyderabad
-        </div>
+          Wedding Photographers in Hyderabad &amp; Vijayawada
+        </h1>
 
-        <h1 className="font-cormorant font-light mb-6 md:mb-8" style={{ fontSize:'clamp(38px,10vw,65px)', lineHeight:1.02 }}>
+        <p className="font-cormorant font-light mb-6 md:mb-8" style={{ fontSize:'clamp(38px,10vw,65px)', lineHeight:1.02 }}>
           <span className="block text-cream">{settings.hero_title_line1}</span>
           <em className="block italic text-gold">{settings.hero_title_line2}</em>
           <span className="block text-cream">{settings.hero_title_line3}</span>
-        </h1>
+        </p>
 
         <p className="font-jost mb-9 md:mb-12 max-w-sm" style={{ fontSize:'clamp(13px,3.4vw,14px)', fontWeight:300, lineHeight:1.9, color:'rgba(250,248,244,0.62)' }}>
           {settings.hero_description || 'We are passionate visual storytellers who craft timeless memories of your most cherished moments.'}

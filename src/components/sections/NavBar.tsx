@@ -1,15 +1,18 @@
 'use client'
 import { useEffect, useState } from 'react'
+import { telHref } from '@/lib/seo'
 
 const NAV_LINKS = [
   { href:'#about',        label:'About'    },
+  { href:'#services',     label:'Services' },
   { href:'#portfolio',    label:'Portfolio'},
   { href:'#testimonials', label:'Stories'  },
   { href:'#schedule',     label:'Schedule' },
   { href:'#contact',      label:'Contact'  },
 ]
 
-export default function NavBar({ settings }: { settings: Record<string,string> }) {
+/** Pages other than the homepage pass their own links and `home` */
+export default function NavBar({ settings, links = NAV_LINKS, home = '#hero' }: { settings: Record<string,string>; links?: { href: string; label: string }[]; home?: string }) {
   const [scrolled, setScrolled] = useState(false)
   const [open, setOpen]         = useState(false)
 
@@ -52,7 +55,7 @@ export default function NavBar({ settings }: { settings: Record<string,string> }
         paddingRight: 'max(var(--page-x), env(safe-area-inset-right))',
       }}>
         {/* Logo */}
-        <a href="#hero" style={{ display:'flex', alignItems:'center', flexShrink:0, minWidth:0 }} aria-label="MaNaVi Capture Studios — home">
+        <a href={home} style={{ display:'flex', alignItems:'center', flexShrink:0, minWidth:0 }} aria-label="MaNaVi Capture Studios — home">
           <img
             src="/logoo.png"
             alt="MaNaVi Capture Studios"
@@ -62,7 +65,7 @@ export default function NavBar({ settings }: { settings: Record<string,string> }
 
         {/* Desktop nav */}
         <ul className="hidden lg:flex" style={{ gap:'clamp(18px, 2.6vw, 36px)', listStyle:'none', margin:0, padding:0 }}>
-          {NAV_LINKS.map(l => (
+          {links.map(l => (
             <li key={l.href}>
               <a href={l.href} className="nav-link" style={{ fontSize:10, letterSpacing:3, textTransform:'uppercase', color:'rgba(250,248,244,0.55)', textDecoration:'none', whiteSpace:'nowrap' }}>
                 {l.label}
@@ -116,7 +119,7 @@ export default function NavBar({ settings }: { settings: Record<string,string> }
           zIndex:205,
         }}
       >
-        {NAV_LINKS.map(l => (
+        {links.map(l => (
           <a key={l.href} href={l.href} onClick={() => setOpen(false)}
             style={{ fontSize:16, letterSpacing:3, textTransform:'uppercase', color:'rgba(250,248,244,0.75)', textDecoration:'none', padding:'6px 4px' }}>
             {l.label}
@@ -132,7 +135,7 @@ export default function NavBar({ settings }: { settings: Record<string,string> }
           Book Now
         </a>
         {settings.phone1 && (
-          <a href={`tel:${settings.phone1}`} onClick={() => setOpen(false)}
+          <a href={telHref(settings.phone1)} onClick={() => setOpen(false)}
             style={{ fontSize:12, letterSpacing:2, color:'rgba(250,248,244,0.35)', textDecoration:'none' }}>
             {settings.phone1}
           </a>

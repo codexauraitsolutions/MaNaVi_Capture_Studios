@@ -1,6 +1,6 @@
 'use client'
 import { useEffect, useState } from 'react'
-import { Booking } from '@/types'
+import type { PublicBooking } from '@/lib/supabase'
 
 const STATUS_COLOR: Record<string, string> = {
   confirmed: '#F5A623',
@@ -15,6 +15,13 @@ const EVENT_ICONS: Record<string, string> = {
   'Engagement': '💑',
   'Destination Wedding': '✈️',
   'Traditional Ceremony': '🪔',
+  'Cinematic Video': '🎬',
+  'Cinema Trailer / Teaser': '🎞️',
+  'Podcast': '🎙️',
+  'Birthday / Family Function': '🎂',
+  'Corporate Event': '🏢',
+  'Brand / Product Shoot': '🛍️',
+  'Reels / Social Media': '📱',
   'Other': '📷',
 }
 
@@ -64,7 +71,7 @@ function getMonthY(y: number) {
 
 const ROAD_PATH = 'M 20,240 C 80,240 140,240 180,180 C 220,120 240,60 320,60 C 400,60 420,120 460,180 C 500,240 540,240 600,240 C 660,240 700,240 740,180 C 780,120 800,60 880,60 C 960,60 980,120 1020,180 C 1060,240 1100,240 1180,240'
 
-export default function ScheduleSection({ bookings }: { bookings: Booking[] }) {
+export default function ScheduleSection({ bookings }: { bookings: PublicBooking[] }) {
   const [active, setActive] = useState<string | null>(null)
 
   useEffect(() => {

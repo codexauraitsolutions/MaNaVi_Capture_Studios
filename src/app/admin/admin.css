@@ -1,0 +1,192 @@
+/* ── Admin theme ──────────────────────────────────────────────────────
+   Every admin colour lives here. Taken from the MaNaVi logo:
+   deep teal #03313F, teal #164A5C, gold #DEAF6D / #D49F60, off-white.
+   Names start with --a- so they never affect the public website.       */
+:root {
+  --a-bg:          #F6F5F2;   /* page */
+  --a-surface:     #FFFFFF;   /* cards, fields */
+  --a-soft:        #EEF2F2;   /* quiet buttons, hover */
+  --a-border:      #DFE3E2;
+  --a-field:       #84959B;   /* field outlines */
+
+  --a-text:        #03313F;
+  --a-text-2:      #34535E;
+  --a-muted:       #566D76;
+
+  --a-primary:     #164A5C;   /* main buttons, active tabs */
+  --a-primary-dark:#03313F;
+  --a-on-primary:  #FFFFFF;
+  --a-tint:        #E4EDEF;   /* active menu item, selected row */
+
+  --a-gold:        #DEAF6D;   /* accents and lines, not text */
+  --a-gold-text:   #85581B;   /* gold that is readable on white */
+  --a-gold-soft:   #FBF3E6;
+
+  --a-green:       #1D7046;  --a-green-soft: #E5F3EB;
+  --a-red:         #B23A2E;  --a-red-soft:   #FBEAE8;
+  --a-info:        #1F6187;  --a-info-soft:  #E5EFF6;
+
+  --a-brand:       linear-gradient(135deg, #1D5B70 0%, #164A5C 45%, #03313F 100%);
+  --a-brand-gold:  linear-gradient(135deg, #E9C48A 0%, #DEAF6D 50%, #D49F60 100%);
+
+  --a-overlay:     rgba(3, 49, 63, 0.5);
+  --a-shadow:      0 1px 2px rgba(3, 49, 63, 0.05), 0 6px 20px rgba(3, 49, 63, 0.08);
+}
+
+/* The website's dark page background and grain must not show behind the admin */
+body:has(.admin-page)        { background: linear-gradient(160deg, #EAF1F3 0%, #F8F5EF 55%, #FBF1E1 100%) fixed; color: var(--a-text); }
+body:has(.admin-page)::after { display: none; }
+
+.admin-page { color-scheme: light; }
+.admin-page ::placeholder { color: var(--a-muted); opacity: 1; }
+.admin-page input:not([type='checkbox']):not([type='file']),
+.admin-page textarea { cursor: text !important; }
+.admin-page select   { cursor: pointer !important; }
+.admin-page input:not([type='checkbox']):focus,
+.admin-page select:focus,
+.admin-page textarea:focus {
+  border-color: var(--a-primary) !important;
+  box-shadow: 0 0 0 3px rgba(222, 175, 109, 0.35);
+}
+.admin-page a:focus-visible,
+.admin-page button:focus-visible { outline: 2px solid var(--a-primary); outline-offset: 2px; }
+.admin-page ::-webkit-scrollbar-track { background: var(--a-bg); }
+.admin-page ::-webkit-scrollbar-thumb { background: #B9C6CA; }
+
+/* Fields: white with a clear outline, the same on every page */
+.admin-page input:not([type='checkbox']):not([type='file']):not(:focus),
+.admin-page select:not(:focus),
+.admin-page textarea:not(:focus) { border-color: var(--a-field) !important; }
+.admin-page input:not([type='checkbox']):not([type='file']),
+.admin-page select,
+.admin-page textarea { background-color: var(--a-surface) !important; }
+
+/* ── Teal areas: page banners.
+   Re-pointing the variables makes everything inside them light-on-teal. ── */
+.admin-hero {
+  --a-text:         #FFFFFF;
+  --a-text-2:       #E3EDF0;
+  --a-muted:        #C3D6DC;
+  --a-soft:         rgba(255, 255, 255, 0.1);
+  --a-border:       rgba(255, 255, 255, 0.16);
+  --a-primary:      #DEAF6D;
+  --a-primary-dark: #E9C48A;
+  --a-on-primary:   #03313F;
+}
+.admin-hero {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px;
+  margin-bottom: 28px; padding: clamp(20px, 3vw, 30px) clamp(20px, 3vw, 34px);
+  border-radius: 16px; border-bottom: 4px solid #DEAF6D;
+  background: radial-gradient(circle at 92% 0%, rgba(222, 175, 109, 0.38), transparent 46%), var(--a-brand);
+  box-shadow: 0 10px 28px rgba(3, 49, 63, 0.2);
+}
+
+/* Number cards: pass the colour as --c */
+.admin-stat {
+  display: block; border-radius: 14px; border: 1px solid color-mix(in srgb, var(--c) 26%, white);
+  border-top: 4px solid var(--c);
+  background: linear-gradient(145deg, #FFFFFF 25%, color-mix(in srgb, var(--c) 15%, white) 100%);
+  box-shadow: var(--a-shadow);
+}
+a.admin-stat { transition: transform 0.18s, box-shadow 0.18s; }
+a.admin-stat:hover { transform: translateY(-3px); box-shadow: 0 12px 28px rgba(3, 49, 63, 0.16); }
+.admin-chip {
+  width: 48px; height: 48px; border-radius: 14px; font-size: 23px;
+  display: flex; align-items: center; justify-content: center;
+  background: color-mix(in srgb, var(--c) 16%, white);
+}
+
+/* Section titles get a small gold bar; white panels lift off the page */
+.admin-main h2 { border-left: 4px solid var(--a-gold); padding-left: 12px; }
+.admin-main [class*='bg-[var(--a-surface)]'][class*='rounded'] { box-shadow: var(--a-shadow); }
+@media (prefers-reduced-motion: reduce) { a.admin-stat, a.admin-stat:hover { transition: none; transform: none; } }
+
+/* Schedule rows: on phones the badge and buttons go under the event name */
+@media (max-width: 639px) {
+  .admin-event { flex-wrap: wrap; padding-bottom: 12px; }
+  .admin-event-info { flex: 1 1 calc(100% - 90px) !important; }
+  .admin-event-actions { margin-left: auto; }
+}
+
+/* ── Payment tracking (Accounts) ── */
+.admin-track-head {
+  width: 100%; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px;
+  padding: 16px 18px; background: none; border: none; text-align: left;
+}
+.admin-track-head:hover { background: #F6FAFA; }
+.admin-track-sums { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 14px; }
+.admin-track { list-style: none; margin: 24px 0 8px; padding: 0; }
+.admin-track li { position: relative; padding: 0 0 22px 32px; }
+.admin-track li::before {
+  content: ''; position: absolute; left: 2px; top: 4px; width: 16px; height: 16px;
+  border-radius: 50%; background: var(--c); border: 3px solid var(--c);
+}
+.admin-track li[data-pending]::before { background: var(--a-surface); }
+.admin-track li:not(:last-child)::after {
+  content: ''; position: absolute; left: 9px; top: 24px; bottom: 0; width: 2px; background: var(--a-border);
+}
+.admin-track-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; }
+
+/* ── All screen sizes ── */
+.admin-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-bottom: 28px; }
+.admin-page .admin-main > * { max-width: 1480px; margin-inline: auto; }
+@media (max-width: 639px) {
+  .admin-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .admin-hero { margin-bottom: 20px; }
+  /* Tables become stacked cards, so nothing scrolls sideways */
+  .admin-table thead { display: none; }
+  .admin-table tr { display: block; padding: 12px 14px; }
+  .admin-table td { display: flex; justify-content: space-between; gap: 16px; padding: 4px 0 !important; }
+  .admin-table td[data-label]::before { content: attr(data-label); color: var(--a-muted); font-weight: 400; }
+}
+/* Fingers need bigger buttons, and have no hover to reveal the photo actions */
+@media (max-width: 1023px) { .admin-main button { min-height: 40px; } }
+@media (hover: none) {
+  .admin-main .img-overlay { opacity: 1 !important; background: linear-gradient(rgba(0,0,0,0.75), transparent 45%) !important; }
+  .admin-main .img-overlay > :last-child { display: none; }
+  .admin-main .img-overlay button { min-height: 34px; background: rgba(3,49,63,0.85) !important; color: #fff !important; }
+}
+.admin-hero button { white-space: nowrap; }
+html:has(.admin-page) { background: #FBF1E1; }
+
+/* ── Menu: icon dock at the bottom middle ── */
+.admin-page .admin-main { margin-left: 0; padding-top: 0; padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
+.admin-dock {
+  position: fixed; z-index: 50; left: 50%; bottom: calc(18px + env(safe-area-inset-bottom)); transform: translateX(-50%);
+  display: flex; align-items: center; gap: 6px; padding: 8px; width: max-content; max-width: calc(100vw - 12px);
+  border-radius: 22px; border: 1px solid rgba(222, 175, 109, 0.45);
+  background: rgba(3, 49, 63, 0.94); backdrop-filter: blur(14px);
+  box-shadow: 0 16px 40px rgba(3, 49, 63, 0.35);
+}
+.admin-dock-item {
+  position: relative; flex: 0 1 48px; width: 48px; min-width: 0; height: 48px; padding: 0;
+  display: flex; align-items: center; justify-content: center;
+  border: 0; border-radius: 15px; background: none; color: #D5E3E7;
+  transition: transform 0.18s ease-out, background 0.18s, color 0.18s;
+}
+.admin-dock-item svg { width: 23px; height: 23px; stroke-width: 1.8; flex-shrink: 0; }
+.admin-dock-item[aria-current] { background: var(--a-brand-gold); color: #03313F; }
+.admin-page .admin-dock-item:focus-visible { outline: 2px solid #FFFFFF; outline-offset: 1px; }
+.admin-dock-line { flex: 0 0 1px; height: 26px; background: rgba(255, 255, 255, 0.22); }
+.admin-dock-name {
+  position: absolute; bottom: calc(100% + 14px); left: 50%; transform: translate(-50%, 6px);
+  padding: 7px 13px; border-radius: 10px; white-space: nowrap; pointer-events: none;
+  background: #03313F; color: #FFFFFF; font-size: 14px; font-weight: 600; line-height: 1.3;
+  box-shadow: 0 6px 18px rgba(3, 49, 63, 0.3); opacity: 0; transition: opacity 0.15s, transform 0.15s;
+}
+.admin-dock-item:focus-visible .admin-dock-name { opacity: 1; transform: translate(-50%, 0); }
+@media (hover: hover) {
+  .admin-dock-item:hover { transform: translateY(-6px) scale(1.14); }
+  .admin-dock-item:not([aria-current]):hover { background: #1D5B70; color: #FFFFFF; }
+  .admin-dock-item:hover .admin-dock-name { opacity: 1; transform: translate(-50%, 0); }
+}
+@media (max-width: 639px) {
+  .admin-dock { gap: 1px; padding: 6px; bottom: calc(10px + env(safe-area-inset-bottom)); border-radius: 18px; }
+  .admin-dock-item { flex-basis: 40px; width: 40px; height: 46px; border-radius: 12px; }
+  .admin-dock-item svg { width: 21px; height: 21px; }
+  .admin-dock-line { margin: 0 2px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .admin-dock-item, .admin-dock-name { transition: none; }
+  .admin-dock-item:hover { transform: none; }
+}

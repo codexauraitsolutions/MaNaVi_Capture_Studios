@@ -19,7 +19,7 @@ export default function ProcessSection() {
           <span style={{ width:28, height:1, background:'#F5A623', display:'block', flexShrink:0 }}/>How We Work
         </div>
         <h2 className="font-cormorant font-light text-cream" style={{ fontSize:'clamp(32px,8vw,64px)', lineHeight:1.08 }}>
-          Our <em className="italic text-gold">Process</em><br/>Hyderabad Wedding Photography
+          Our <em className="italic text-gold">Process</em><br/>Hyderabad &amp; Vijayawada Weddings
         </h2>
       </div>
 

@@ -1,9 +1,7 @@
 export type ImageSection =
   | 'hero' | 'portfolio' | 'gallery_strip' | 'about_main' | 'about_accent'
 
-export type EventType =
-  | 'Wedding' | 'Pre-Wedding Shoot' | 'Engagement'
-  | 'Destination Wedding' | 'Traditional Ceremony' | 'Other'
+export type EventType = string   // choices live in src/lib/services.ts
 
 export type InquiryStatus = 'new' | 'read' | 'replied' | 'booked' | 'closed'
 
@@ -133,9 +131,10 @@ export interface Booking {
   couple_name: string
   event_type:  string
   event_date:  string
-  venue:       string
+  venue?:      string
+  location?:   string
   city:        string
-  notes:       string
+  notes?:      string   // internal — never sent to the public site
   status:      BookingStatus
   show_public: boolean
   created_at:  string

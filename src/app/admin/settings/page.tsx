@@ -63,41 +63,41 @@ export default function SettingsPage() {
   }
 
   const group = groupKeys[activeGroup]
-  const inputClass = "w-full bg-[#1C1C1C] border border-white/10 rounded px-4 py-3 text-sm text-white/80 placeholder:text-white/20 focus:outline-none focus:border-[#F5A623] transition-colors"
+  const inputClass = "w-full bg-[var(--a-surface)] border border-[var(--a-border)] rounded px-4 py-3 text-[15px] text-[var(--a-text-2)]  focus:outline-none focus:border-[var(--a-gold)] transition-colors"
 
-  if (loading) return <div className="p-8 text-white/30">Loading settings...</div>
+  if (loading) return <div className="p-8 text-[var(--a-muted)]">Loading settings...</div>
 
   return (
     <div className="p-4 sm:p-6 lg:p-8">
-      <div className="flex items-center justify-between mb-8">
+      <div className="admin-hero">
         <div>
-          <h1 className="text-2xl font-semibold text-white">Settings</h1>
-          <p className="text-white/40 text-sm mt-1">Edit website content and configuration</p>
+          <h1 className="text-[28px] font-semibold text-[var(--a-text)]">Settings</h1>
+          <p className="text-[var(--a-muted)] text-[15px] mt-1">Edit website content and configuration</p>
         </div>
         <button onClick={save} disabled={saving}
-          className="bg-[#F5A623] text-black text-xs font-medium tracking-[2px] uppercase px-8 py-3 rounded hover:bg-[#C8861A] transition-colors disabled:opacity-50">
+          className="bg-[var(--a-primary)] text-[var(--a-on-primary)] text-[14px] font-medium tracking-[0.5px] uppercase px-8 py-3 rounded hover:bg-[var(--a-primary-dark)] transition-colors disabled:opacity-50">
           {saving ? 'Saving...' : 'Save All Changes'}
         </button>
       </div>
 
-      <div className="flex gap-6">
+      <div className="flex flex-col lg:flex-row gap-4 lg:gap-6">
         {/* Group tabs */}
-        <div className="w-44 flex flex-col gap-1 shrink-0">
+        <div className="lg:w-44 flex flex-wrap lg:flex-col gap-1 shrink-0">
           {GROUPS.map(g => (
             <button key={g.key} onClick={() => setActiveGroup(g.key)}
-              className={`text-left px-4 py-3 rounded text-sm transition-all ${activeGroup===g.key ? 'bg-[#F5A623]/10 text-[#F5A623] border border-[#F5A623]/20' : 'text-white/40 hover:text-white/70 hover:bg-white/5'}`}>
+              className={`text-left px-4 py-3 rounded text-[15px] transition-all ${activeGroup===g.key ? 'bg-[var(--a-tint)] text-[var(--a-text)] font-semibold border border-transparent shadow-[inset_3px_0_0_var(--a-gold)]' : 'text-[var(--a-muted)] hover:text-[var(--a-text-2)] hover:bg-[var(--a-soft)]'}`}>
               {g.label}
             </button>
           ))}
         </div>
 
         {/* Settings fields */}
-        <div className="flex-1 bg-[#161616] border border-white/5 rounded-xl p-6">
-          <h2 className="text-sm font-medium text-white/60 uppercase tracking-[2px] mb-6">{GROUPS.find(g=>g.key===activeGroup)?.label}</h2>
+        <div className="flex-1 bg-[var(--a-surface)] border border-[var(--a-border)] rounded-xl p-6">
+          <h2 className="text-[15px] font-medium text-[var(--a-text-2)] uppercase tracking-[0.5px] mb-6">{GROUPS.find(g=>g.key===activeGroup)?.label}</h2>
           <div className="flex flex-col gap-5">
             {group.keys.map(key => (
               <div key={key}>
-                <label className="block text-[11px] tracking-[2px] uppercase text-white/40 mb-2">{group.labels[key] || key}</label>
+                <label className="block text-[14px] tracking-[0.5px] uppercase text-[var(--a-muted)] mb-2">{group.labels[key] || key}</label>
                 {group.types[key] === 'textarea'
                   ? <textarea className={inputClass + ' resize-none'} rows={4} value={values[key] || ''} onChange={e => setValues(v=>({...v,[key]:e.target.value}))}/>
                   : <input className={inputClass} type={group.types[key] || 'text'} value={values[key] || ''} onChange={e => setValues(v=>({...v,[key]:e.target.value}))}/>

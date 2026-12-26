@@ -48,7 +48,22 @@ export async function getActivePackages() {
   } catch { return [] }
 }
 
-export async function getUpcomingBookings(limit = 12): Promise<Booking[]> {
+/** Only the fields the public site shows — keeps internal notes private */
+export function toPublicBooking(b: Booking) {
+  return {
+    id:         b.id,
+    couple_name: b.couple_name,
+    event_type: b.event_type,
+    event_date: b.event_date,
+    venue:      b.venue || b.location || '',
+    city:       b.city,
+    status:     b.status,
+  }
+}
+
+export type PublicBooking = ReturnType<typeof toPublicBooking>
+
+export async function getUpcomingBookings(limit = 12): Promise<PublicBooking[]> {
   try {
     const today = new Date().toISOString().split('T')[0]
     const { data } = await supabase
@@ -58,6 +73,6 @@ export async function getUpcomingBookings(limit = 12): Promise<Booking[]> {
       .gte('event_date', today)
       .order('event_date', { ascending: true })
       .limit(limit)
-    return (data ?? []) as Booking[]
+    return ((data ?? []) as Booking[]).map(toPublicBooking)
   } catch { return [] }
 }

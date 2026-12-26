@@ -6,6 +6,7 @@
 //   images/<section>/<yyyy>/<mm>/<uuid>/original.<ext>   ← untouched upload (archive)
 //   images/<section>/<yyyy>/<mm>/<uuid>/large.<ext>      ← web-optimized, used on the site
 //   images/<section>/<yyyy>/<mm>/<uuid>/thumb.webp       ← grid / admin thumbnail
+// Video clips store video.<ext> + thumb.webp (a frame from the clip) instead.
 //
 // The folder prefix (images/.../<uuid>) is stored in images.public_id.
 //
@@ -27,11 +28,12 @@ export const VARIANTS = {
   original: { maxBytes: 50 * 1024 * 1024, types: ['image/jpeg', 'image/png', 'image/webp'] },
   large:    { maxBytes: 10 * 1024 * 1024, types: ['image/jpeg', 'image/webp'] },
   thumb:    { maxBytes:  2 * 1024 * 1024, types: ['image/webp'] },
+  video:    { maxBytes: 500 * 1024 * 1024, types: ['video/mp4', 'video/webm'] },
 } as const
 
 export type VariantName = keyof typeof VARIANTS
 
-const EXT: Record<string, string> = { 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp' }
+const EXT: Record<string, string> = { 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp', 'video/mp4': 'mp4', 'video/webm': 'webm' }
 
 // Uploaded objects never change (new upload = new uuid), so cache them forever
 export const OBJECT_CACHE_CONTROL = 'public, max-age=31536000, immutable'
